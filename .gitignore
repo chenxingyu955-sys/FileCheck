@@ -1,0 +1,5 @@
+desktop/bin/
+releases/
+*.fcj
+.env
+hub/node.exe

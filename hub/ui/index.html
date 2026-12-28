@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FileCheck 2.0</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <b class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#008574"/><path d="M7 26V10h8l4 4h10v12Z" stroke="white" stroke-width="2" fill="none"/><path d="m13 20 4 3 6-7" fill="none" stroke="#affce2" stroke-width="2.5"/></svg> FileCheck <small>2.0</small></b>
+  <nav id="nav"></nav>
+  <button id="theme"></button><button id="lang"></button>
+</div></header>
+<main>
+  <form id="auth" hidden>
+   <h1>FileCheck</h1><p>请输入服务器访问密钥 · Enter the server access key</p>
+   <input type="password" id="key" required autocomplete="current-password" aria-label="Access key"><button class="primary">连接 · Connect</button>
+  </form>
+  <section id="workspace" hidden>
+    <div class="heading"><div><h1 id="title"></h1><p id="hint"></p></div><button id="go" class="primary"></button></div>
+    <div id="route"></div>
+    <div role="status" id="status" hidden></div>
+    <div id="content"></div>
+    <footer id="footer"></footer>
+  </section>
+  <div role="alert" id="error" hidden></div>
+</main>
+</body></html>

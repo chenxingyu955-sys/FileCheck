@@ -1,0 +1,33 @@
+services:
+  filecheck:
+    build: .
+    restart: unless-stopped
+    init: true
+    user: "${FC_UID:-1000}:${FC_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:${FC_PORT:-8080}:8080"
+    environment:
+      FILECHECK_KEY: "${FC_KEY:?Set a private FC_KEY in .env}"
+      FILECHECK_CLEAN: "0"
+      TZ: "${FC_TZ:-Asia/Shanghai}"
+    volumes:
+      - type: bind
+        source: "${FC_SOURCE:?Choose the source directory}"
+        target: /source
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${FC_TARGET:?Choose a separate backup directory}"
+        target: /backup
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${FC_STATE:?Choose a separate settings directory}"
+        target: /state
+        bind:
+          create_host_path: false

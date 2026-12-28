@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>FileCheck · 文件迁移预检</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="scan.js"></script>
+<script defer src="ui.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="#00786d"/>
+    <path d="M7 25V11q0-2 2-2h6l4 4h8q2 0 2 2v10q0 2-2 2H9q-2 0-2-2" fill="none" stroke="white" stroke-width="2"/>
+    <path d="m14 20 3 3 6-7" stroke="#a1f7d3" stroke-width="2.5" fill="none"/>
+  </svg>FileCheck</strong>
+  <span class="local"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 2 9 4v6q0 6-9 10-9-4-9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>本地只读</span>
+  <button id="help">检查说明</button>
+</div></header>
+<main>
+  <div class="heading">
+    <div><h1>文件迁移预检</h1><p>复制之前，找出不兼容的文件名、过长路径和同名冲突。</p></div>
+    <button id="demo">试用示例</button>
+  </div>
+  <section class="setup" aria-label="选择目录和检查规则">
+    <div class="route">
+      <button id="source" class="pick">
+        <svg width="72" height="64" viewBox="0 0 80 68" aria-hidden="true">
+          <path d="M7 52V12q0-5 5-5h20l8 8h26q5 0 5 5v32Z" fill="#087668"/>
+          <rect x="14" y="17" width="49" height="31" rx="3" fill="#c2f4df" transform="rotate(-7 38 34)"/>
+          <rect x="17" y="19" width="49" height="30" rx="3" fill="white"/>
+          <path d="M7 27q0-3 4-3h60q4 0 3 4l-4 28q-1 4-5 4H15q-4 0-5-4Z" fill="#20ab92"/>
+          <path d="M34 42h13m-6.5-6.5v13" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span><b id="sourceName">选择源文件夹</b><small id="sourceNote">要迁移的文件和子目录</small></span>
+      </button>
+      <svg class="arrow" viewBox="0 0 56 24" width="56" height="24" aria-hidden="true"><path d="M2 12h50m-9-9 9 9-9 9" fill="none" stroke="#7d99a8" stroke-width="2.5"/></svg>
+      <button id="target" class="pick">
+        <svg width="72" height="64" viewBox="0 0 80 68" aria-hidden="true">
+          <path d="M8 27 20 9q2-3 6-3h29q4 0 6 3l11 18" fill="#90b2c5"/>
+          <rect x="7" y="23" width="66" height="38" rx="7" fill="#294d65"/>
+          <rect x="13" y="29" width="54" height="11" rx="3" fill="#456d85"/>
+          <rect x="13" y="44" width="54" height="11" rx="3" fill="#456d85"/>
+          <path d="M20 34h20M20 49h20" stroke="#b1d4e3" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="#88f8c2"><circle cx="60" cy="34" r="2"/><circle cx="60" cy="49" r="2"/></g>
+        </svg>
+        <span><b id="targetName">选择目标文件夹</b><small id="targetNote">可选 · 对比已有文件</small></span>
+      </button>
+    </div>
+    <div class="settings">
+      <label>兼容性规则<select id="profile"><option value="windows">Windows / SMB</option><option value="nas">NAS / UTF-8 名称</option></select></label>
+      <label id="prefixLabel">目标路径前缀（可选）<input id="prefix" placeholder="例如 Z:\备份\照片" autocomplete="off"></label>
+      <button id="reset">清空</button>
+      <button class="primary" id="run" disabled>开始检查</button>
+    </div>
+    <input id="files" type="file" webkitdirectory multiple hidden>
+    <p id="status" role="status"></p>
+  </section>
+  <section class="report" aria-labelledby="reportTitle">
+    <div class="toolbar"><h2 id="reportTitle">检查报告</h2><span id="badge" hidden>示例数据</span><button id="export" disabled>导出 JSON</button></div>
+    <p id="summary" aria-live="polite">选择源文件夹后开始检查，或试用示例查看报告。</p>
+    <div id="results" hidden>
+      <div class="filters"><select aria-label="筛选风险类型" id="filter"></select><input type="search" id="query" placeholder="搜索相对路径" aria-label="搜索相对路径"></div>
+      <div id="rows"></div>
+      <button id="more" hidden>显示更多</button>
+    </div>
+  </section>
+  <footer>FileCheck 0.1 · MITNC 1.0 <span>只检查名称和路径，不读取文件内容。</span></footer>
+</main>
+<dialog id="instructions">
+  <h2>如何检查迁移风险</h2>
+  <p>工具假设将源目录里的内容直接复制进目标目录。选择目标目录后，会检查目标是否已有同名文件。文件夹名完全相同则继续比对子项。</p>
+  <p>Windows 规则检查禁用字符、保留名、末尾空格和句点、名称长度及传统的 260 路径长度风险。浏览器无法提供绝对路径，可手动补全目标前缀。</p>
+  <p>NAS 规则按每段名称 255 个 UTF-8 字节预警。两种规则均提示大小写及 Unicode 规范化后的潜在冲突。实际限制取决于设备与共享配置。</p>
+  <p>只检查浏览器可见的目录项。兼容模式会遗漏空文件夹。未检查权限、剩余空间、文件内容或备份完整性。导出报告包含相对路径，请谨慎分享。</p>
+  <form method="dialog"><button class="primary">关闭</button></form>
+</dialog>
+</body>
+</html>

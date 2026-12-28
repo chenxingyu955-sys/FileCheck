@@ -1,0 +1,140 @@
+窗口标题	FileCheck  ·  File migration	FileCheck  ·  文件迁移工具
+浏览	Browse…	浏览…
+导出报告	Export…	导出报告…
+存储规则	NAS / UTF-8 names	NAS / UTF-8 名称
+使用说明	Help
+深色模式	Dark mode
+浅色模式	Light mode
+迁移预检	Preflight
+完整性校验	Verify files
+批量改名	Rename
+撤销记录	Undo
+源目录	Source
+目标目录	Target
+粘贴完整路径，或将文件夹拖到此处	Paste a full path or drop a folder here
+查找文字	Find
+替换为	Replace with
+添加前缀	Prefix
+添加后缀	Suffix
+操作时间	Batch
+确认改名	Rename
+确认撤销	Undo
+清空	Clear
+目标规则	Profile
+包含子目录中的文件	Include subfolders
+搜索路径、问题和建议	Search paths, issues and suggestions
+搜索	Search
+状态	Status
+文件或目录	File or folder
+详情	Details
+文件迁移预检	Check before copying
+核对迁移结果	Verify copied files
+批量修改文件名	Rename files
+恢复原文件名	Restore original names
+检查复制到目标位置时可能发生的重名、路径过长和名称不兼容问题。只读取目录信息。	Find name conflicts, long paths and incompatible names. Only directory metadata is read.
+按相对路径逐项比对。对大小相同的文件读取内容并计算 SHA-256，列出所有差异和未检查项。	Compare relative paths and verify equal-size files with SHA-256. Differences and skipped items appear below.
+仅改普通文件的主文件名，保留扩展名。查找区分大小写，留空时前后缀作用于所有文件。	Extensions stay intact. Find is case-sensitive. Leave it empty to add a prefix or suffix to all files.
+选择本机账户的改名记录，预览可恢复的文件。原名称被占用或文件已变化时会跳过。	Choose a local batch. Files that changed or whose original names are taken will be skipped.
+开始预检	Run preflight
+开始校验	Verify files
+预览改名	Preview names
+预览撤销	Preview undo
+目标 (可选)	Target (optional)
+只读校验   ·   跳过链接及重解析点	Read only   ·   Links and reparse points are skipped
+仅恢复内容与记录一致的文件	Only unchanged files can be restored
+全部状态	All statuses
+预览不会修改文件。请先备份重要资料。	Preview leaves files unchanged. Back up important files before renaming.
+所有操作在本机完成。	All processing stays on this computer.
+检查结果	Results
+结果	Results
+暂无本机改名记录	No rename history on this computer.
+选择一批记录并预览可恢复的文件。	Choose a batch to preview the files you can restore.
+粘贴目录路径，或将文件夹拖到上方输入框。	Paste a path or drop a folder into a field above.
+没有符合筛选条件的项目。	No items match your filters.
+没有可执行的变更。	No changes to apply.
+未发现差异，请查看下方校验数量。	No differences found. Check the totals below.
+所选范围内未发现风险。	No issues found in the selected scope.
+请拖入一个文件夹。	Drop one folder at a time.
+正在停止，请等待当前读取结束…	Stopping after the current read…
+任务进行中，请等待完成或先停止扫描。	Wait for the task to finish or stop the scan first.
+暂无改名记录。	No rename records found.
+检查已停止，未生成报告。	Scan stopped. No report was generated.
+操作中断，部分项目可能已更改。请检查撤销记录和原目录。	Interrupted. Some files may have changed. Check Undo and the source folder.
+未能完成本次检查。	Could not complete this check.
+正在执行…	Applying…
+停止检查	Stop scan
+正在处理，请稍候…	Working…
+正在处理…	Working…
+确认修改文件名	Confirm file changes
+未检查	Skipped
+记录损坏或当前账户无法读取，请手动核对。	Damaged record or wrong Windows account. Check manually.
+保留目录不可作为工作目录。	Choose a folder outside FileCheck's internal storage.
+名称风险	Name issue
+长路径	Long path
+源内重名	Duplicate name
+目标冲突	Target conflict
+目标缺失	Missing
+类型不同	Type mismatch
+大小不同	Size mismatch
+内容不同	Hash mismatch
+仅目标有	Target only
+不可执行	Invalid name
+名称冲突	Name conflict
+待改名	Rename
+待撤销	Restore
+已改名	Renamed
+已撤销	Restored
+改名预览	Rename preview
+撤销预览	Undo preview
+执行改名	Rename
+撤销改名	Undo
+SHA-256 校验	SHA-256 verification
+NAS 预检	NAS preflight
+Windows 预检	Windows preflight
+名称超过 255 字节	Name exceeds 255 bytes
+名称为空或含非法字符	Empty name or invalid characters
+Windows 保留名称	Reserved Windows name
+结尾为空格或句点	Trailing space or period
+名称超过 255 个代码单元	Name exceeds 255 UTF-16 units
+请选择目录。	Select a folder.
+请使用盘符开头的完整路径或网络共享路径。	Enter an absolute drive path or network share.
+目录不存在或无法访问。	Folder missing or inaccessible.
+为避免跨目录操作，不能使用链接目录。	Cannot use a linked folder.
+源目录与目标目录不能相同或互相包含。	Source and target must be distinct and must not contain one another.
+跳过链接、重解析点或受保护的项目。	Link, reparse point or protected item skipped.
+完整性校验需要目标目录。	Choose a target folder to verify.
+达到传统 Windows 路径长度限制，建议缩短目录层级。	Legacy Windows path limit reached. Shorten the folder path.
+可能与 {0} 冲突。	Potential conflict with {0}.
+目标已有同名项 · {0}	Name already exists in target · {0}
+文件与目录类型不同 · {0}	File and folder conflict · {0}
+目标目录中未找到完全相同的相对路径。	No exact relative path in target.
+文件与文件夹无法对应。	A file corresponds to a directory.
+源 {0} 字节   ·   目标 {1} 字节	Source {0} B   ·   Target {1} B
+文件大小相同，SHA-256 摘要不同。	Equal sizes but different SHA-256 digests.
+源目录无对应项，请手动核实。	No source entry. Check manually.
+只允许同一目录内的有效新文件名。	Use a valid new name in the same folder.
+源项目不再是普通文件。	Source is no longer a regular file.
+目标名称已占用，不会覆盖。	Name is taken. Nothing overwritten.
+使用替换功能时需先填写查找文字。	Enter text to find before replacing.
+请设置查找、前缀或后缀。	Enter a search term, prefix or suffix.
+已占用或仅改变大小写 · {0}	Occupied or differs only by case · {0}
+多项将改为 {0}	Multiple files would become {0}
+操作曾中断，请手动核对 {0}	Interrupted. Check {0} manually.
+文件已变化，不自动撤销。	File changed. Cannot restore automatically.
+无效记录目录。	Invalid history folder.
+不能改动 FileCheck 的撤销记录。	Cannot modify FileCheck history.
+预览后文件已变化，跳过。	File changed since preview. Skipped.
+正在枚举	Scanning
+检查名称	Checking names
+校验	Verifying
+核对目标独有项目	Checking target-only items
+读取改名前指纹	Fingerprinting
+规划名称	Planning
+读取改名记录	Reading rename history
+再次核对	Rechecking
+记录位置	History folder
+任务	Task
+摘要	Summary
+无明细	No entries
+分析和备份	Analyze & back up ↗	空间分析与备份 ↗
+工作台说明	Open the local workspace in your browser using the folders above.	在浏览器中打开本机工作台，分析源目录并向目标增量备份。
